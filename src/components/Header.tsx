@@ -40,7 +40,7 @@ export function Header({
           }}
           className="font-display text-xl font-bold tracking-tight text-[#141413] whitespace-nowrap shrink-0"
         >
-          PakagapoAtUPM
+          Pakagapo
         </a>
 
         <nav
