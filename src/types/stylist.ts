@@ -181,3 +181,16 @@ export interface StylistCriteria {
   priorityCategory: PriorityFilterCategory;
   partnerFilter: PartnerFilterMode;
 }
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  faculty: string;
+  defaultGuideline: UniversityGuidelineId;
+  defaultStyle: StylePreferenceId;
+  tier: SubscriptionTier;
+  billingCycle: BillingCycle;
+  showHijabSuggestions: boolean;
+}
+

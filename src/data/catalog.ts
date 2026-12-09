@@ -1,5 +1,6 @@
 import {
   GuidelineOption,
+  OutfitItem,
   OutfitTemplate,
   PaletteOption,
   StoreInfo,
@@ -31,20 +32,20 @@ export const STORES: Record<StoreName, StoreInfo> = {
     discountRate: PARTNER_DISCOUNT_RATE,
     promoCode: PARTNER_PROMO_CODE,
     tagline: 'Official Campus Partner · 5% Premium Member Discount',
-    specialty: 'Campus Footwear, Structured Bags, Eyewear & Lightweight Layers',
+    specialty: 'Trendy Campus Fits, Stylish Accessories',
     storeBaseUrl: 'https://my.shp.ee/vDo4vom3',
     preserveExactUrl: true,
     shopChannels: [
       {
         label: 'TikTok Shop',
-        url: 'https://vt.tiktok.com/ZSsVDt766/?page=TikTokShop',
+        url: 'https://www.tiktok.com/@pandaeyesofficialstore?is_from_webapp=1&sender_device=pc',
       },
       {
         label: 'Shopee',
         url: 'https://my.shp.ee/vDo4vom3',
       },
     ],
-    locationsNote: 'TikTok Shop, Shopee, Sunway Pyramid, Mid Valley & Pavilion KL',
+    locationsNote: 'TikTokShop, Shopee, IOI Putrajaya, Pavilion KL, Sunway Pyramid, Mid Valley and 28 more malls.',
   },
   'Brands Outlet': {
     name: 'Brands Outlet',
@@ -52,9 +53,8 @@ export const STORES: Record<StoreName, StoreInfo> = {
     discountRate: PARTNER_DISCOUNT_RATE,
     promoCode: PARTNER_PROMO_CODE,
     tagline: 'Official Campus Partner · 5% Premium Member Discount',
-    specialty: 'Relaxed Chinos, Oxford Shirts, Ribbed Cardigans & Smart Denim',
-    storeBaseUrl:
-      'https://www.oneshop.com.my/store/brands-outlet?srsltid=AY6E963J8uimIlY9XDypJKFJ7bZeX9mUJiQ9ujwyqz7Yt5ZD32rcdvZZ',
+    specialty: "From casual to formal by POLO, ROPE', Studio, and etc.",
+    storeBaseUrl: 'https://www.padini.com/brands/brands-outlet/garage-inc.html',
     locationsNote: 'KLCC, IOI City Mall, 1 Utama & Direct Online Checkout',
   },
   Uniqlo: {
@@ -93,6 +93,90 @@ export const STORE_LIST: StoreInfo[] = [
   STORES['Uniqlo'],
   STORES['F.O.S'],
   STORES['Muji'],
+];
+
+export const PANDA_EYES_FEATURED_ITEMS: OutfitItem[] = [
+  {
+    id: 'pe-feat-barrel',
+    name: 'Barrel Ballon Unisex Pants',
+    category: 'bottom',
+    colorName: 'COFFEE',
+    colorHex: '#5C4033',
+    store: 'Panda Eyes',
+    priceRM: 27.89,
+    sku: 'PE-PNT-201',
+    sizes: ['Freesize'],
+    material: 'Cotton Twill Blend',
+    directQuery: 'Barrel Ballon Unisex Pants',
+  },
+  {
+    id: 'pe-feat-sofea',
+    name: 'SOFEA Pants',
+    category: 'bottom',
+    colorName: 'Milk Tea',
+    colorHex: '#C8A889',
+    store: 'Panda Eyes',
+    priceRM: 17.35,
+    sku: 'PE-PNT-202',
+    sizes: ['Free Size'],
+    material: 'Flowy Poly-Crepe',
+    directQuery: 'SOFEA Pants',
+  },
+  {
+    id: 'pe-feat-ribina',
+    name: 'RIBINA Knit Cardigan',
+    category: 'outerwear',
+    colorName: 'Maroon',
+    colorHex: '#6D1E2E',
+    store: 'Panda Eyes',
+    priceRM: 35.34,
+    sku: 'PE-CRD-203',
+    sizes: ['S/M', 'L/XL'],
+    material: 'Soft Ribbed Knit',
+    directQuery: 'RIBINA Knit Cardigan',
+  },
+];
+
+export const BRANDS_OUTLET_FEATURED_ITEMS: OutfitItem[] = [
+  {
+    id: 'bo-feat-garage',
+    name: 'Garage Casual Long Jeans Ladies',
+    category: 'bottom',
+    colorName: 'Light blue',
+    colorHex: '#8FB3D9',
+    store: 'Brands Outlet',
+    priceRM: 52.53,
+    sku: 'BO-JNS-301',
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Cotton Stretch Denim',
+    directQuery: 'Garage Casual Long Jeans Ladies',
+  },
+  {
+    id: 'bo-feat-rope',
+    name: 'Ropé Casual Long Sleeve Shirt Ladies',
+    category: 'top',
+    colorName: 'Green',
+    colorHex: '#2F6B48',
+    store: 'Brands Outlet',
+    priceRM: 52.53,
+    sku: 'BO-SHT-302',
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Cotton Poplin Blend',
+    directQuery: 'Rope Casual Long Sleeve Shirt Ladies',
+  },
+  {
+    id: 'bo-feat-studio',
+    name: 'Studio Work Top Polo Shirt Men',
+    category: 'top',
+    colorName: 'Slate Navy',
+    colorHex: '#273549',
+    store: 'Brands Outlet',
+    priceRM: 63.05,
+    sku: 'BO-PLO-303',
+    sizes: ['S', 'M', 'L', 'XL'],
+    material: 'Pique Cotton Knit',
+    directQuery: 'Studio Work Top Polo Shirt Men',
+  },
 ];
 
 export const WEATHER_OPTIONS: WeatherOption[] = [

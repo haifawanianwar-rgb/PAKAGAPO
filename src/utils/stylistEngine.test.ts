@@ -179,7 +179,7 @@ test('premium priority item filtering surfaces prioritized category first in ite
   assert.ok(totals.totalSavingsRM > 0);
 });
 
-test('Brands Outlet direct purchase URL uses OneShop store link and includes discount only for premium', () => {
+test('Brands Outlet direct purchase URL uses Padini Brands Outlet link and includes discount only for premium', () => {
   const boItem = {
     id: 'bo-test',
     name: 'Relaxed Butter Yellow Oxford Shirt',
@@ -195,15 +195,11 @@ test('Brands Outlet direct purchase URL uses OneShop store link and includes dis
   };
 
   const freeUrl = new URL(buildDirectPurchaseUrl(boItem, 'free'));
-  assert.equal(freeUrl.origin + freeUrl.pathname, 'https://www.oneshop.com.my/store/brands-outlet');
+  assert.equal(freeUrl.origin + freeUrl.pathname, 'https://www.padini.com/brands/brands-outlet/garage-inc.html');
   assert.equal(freeUrl.searchParams.get('discount'), null);
 
   const parsed = new URL(buildDirectPurchaseUrl(boItem, 'premium'));
-  assert.equal(parsed.origin + parsed.pathname, 'https://www.oneshop.com.my/store/brands-outlet');
-  assert.equal(
-    parsed.searchParams.get('srsltid'),
-    'AY6E963J8uimIlY9XDypJKFJ7bZeX9mUJiQ9ujwyqz7Yt5ZD32rcdvZZ'
-  );
+  assert.equal(parsed.origin + parsed.pathname, 'https://www.padini.com/brands/brands-outlet/garage-inc.html');
   assert.equal(parsed.searchParams.get('discount'), 'UPMFITS67');
 });
 
@@ -251,7 +247,7 @@ test('Panda Eyes preserves exact Shopee and TikTok Shop URLs', async () => {
   assert.deepEqual(STORES['Panda Eyes'].shopChannels, [
     {
       label: 'TikTok Shop',
-      url: 'https://vt.tiktok.com/ZSsVDt766/?page=TikTokShop',
+      url: 'https://www.tiktok.com/@pandaeyesofficialstore?is_from_webapp=1&sender_device=pc',
     },
     {
       label: 'Shopee',
@@ -296,4 +292,51 @@ test('Navy Fleece Full-Zip Jacket links directly to the exact Uniqlo product URL
   const polo = ls04Prem.items.find((i) => i.id === 'ls04-top');
   assert.ok(polo);
   assert.equal(polo.finalPriceRM, 50);
+});
+
+test('Panda Eyes featured picks render exact names and 5% discounted Premium prices', async () => {
+  const { PANDA_EYES_FEATURED_ITEMS } = await import('../data/catalog');
+  const { formatRM, priceOutfitItems } = await import('./stylistEngine');
+  const priced = priceOutfitItems(PANDA_EYES_FEATURED_ITEMS, 'all', 'all', 'premium');
+
+  assert.equal(priced.length, 3);
+  assert.equal(priced[0].colorName, 'COFFEE');
+  assert.deepEqual(priced[0].sizes, ['Freesize']);
+  assert.equal(priced[1].colorName, 'Milk Tea');
+  assert.deepEqual(priced[1].sizes, ['Free Size']);
+  assert.equal(priced[2].colorName, 'Maroon');
+  assert.deepEqual(priced[2].sizes, ['S/M', 'L/XL']);
+  assert.deepEqual(
+    priced.map((item) => ({ name: item.name, price: formatRM(item.finalPriceRM) })),
+    [
+      { name: 'Barrel Ballon Unisex Pants', price: 'RM 26.50' },
+      { name: 'SOFEA Pants', price: 'RM 16.48' },
+      { name: 'RIBINA Knit Cardigan', price: 'RM 33.57' },
+    ]
+  );
+});
+
+test('Brands Outlet featured picks and specialty render exact names, copy, and 5% discounted Premium prices', async () => {
+  const { BRANDS_OUTLET_FEATURED_ITEMS, STORES } = await import('../data/catalog');
+  const { formatRM, priceOutfitItems } = await import('./stylistEngine');
+  const priced = priceOutfitItems(BRANDS_OUTLET_FEATURED_ITEMS, 'all', 'all', 'premium');
+
+  assert.equal(
+    STORES['Brands Outlet'].specialty,
+    "From casual to formal by POLO, ROPE', Studio, and etc."
+  );
+  assert.equal(priced.length, 3);
+  assert.equal(priced[0].colorName, 'Light blue');
+  assert.deepEqual(priced[0].sizes, ['S', 'M', 'L', 'XL']);
+  assert.equal(priced[1].colorName, 'Green');
+  assert.deepEqual(priced[1].sizes, ['S', 'M', 'L', 'XL']);
+  assert.deepEqual(priced[2].sizes, ['S', 'M', 'L', 'XL']);
+  assert.deepEqual(
+    priced.map((item) => ({ name: item.name, price: formatRM(item.finalPriceRM) })),
+    [
+      { name: 'Garage Casual Long Jeans Ladies', price: 'RM 49.90' },
+      { name: 'Ropé Casual Long Sleeve Shirt Ladies', price: 'RM 49.90' },
+      { name: 'Studio Work Top Polo Shirt Men', price: 'RM 59.90' },
+    ]
+  );
 });

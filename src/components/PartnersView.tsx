@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, Lock, ShoppingBag } from 'lucide-react';
 import {
-  OUTFIT_TEMPLATES,
+  BRANDS_OUTLET_FEATURED_ITEMS,
+  PANDA_EYES_FEATURED_ITEMS,
   PARTNER_PROMO_CODE,
   STORE_LIST,
 } from '../data/catalog';
 import { PricedOutfitItem, SubscriptionTier } from '../types/stylist';
-import { formatRM, isPartnerStore, priceOutfitItems } from '../utils/stylistEngine';
+import { formatRM, priceOutfitItems } from '../utils/stylistEngine';
 
 interface PartnersViewProps {
   tier: SubscriptionTier;
@@ -25,16 +26,18 @@ export function PartnersView({
   const partnerStores = STORE_LIST.filter((s) => s.isPartner);
   const standardStores = STORE_LIST.filter((s) => !s.isPartner);
 
-  const allPricedPartnerItems: PricedOutfitItem[] = OUTFIT_TEMPLATES.flatMap((t) =>
-    priceOutfitItems(t.items, 'all', 'all', tier)
-  ).filter((item) => isPartnerStore(item.store));
-
-  const featuredPandaItems = allPricedPartnerItems
-    .filter((i) => i.store === 'Panda Eyes')
-    .slice(0, 3);
-  const featuredBrandsItems = allPricedPartnerItems
-    .filter((i) => i.store === 'Brands Outlet')
-    .slice(0, 3);
+  const featuredPandaItems = priceOutfitItems(
+    PANDA_EYES_FEATURED_ITEMS,
+    'all',
+    'all',
+    tier
+  );
+  const featuredBrandsItems = priceOutfitItems(
+    BRANDS_OUTLET_FEATURED_ITEMS,
+    'all',
+    'all',
+    tier
+  );
 
   const handleCopy = async (storeName: string) => {
     try {

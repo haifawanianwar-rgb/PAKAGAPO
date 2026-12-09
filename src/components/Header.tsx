@@ -1,3 +1,4 @@
+import { User } from 'lucide-react';
 import { SubscriptionTier } from '../types/stylist';
 
 export type AppView = 'stylist' | 'partners' | 'lookbook' | 'membership';
@@ -8,6 +9,8 @@ interface HeaderProps {
   lookbookCount: number;
   tier: SubscriptionTier;
   onOpenMembership: () => void;
+  userDisplayName?: string;
+  onOpenProfile?: () => void;
 }
 
 export function Header({
@@ -16,6 +19,8 @@ export function Header({
   lookbookCount,
   tier,
   onOpenMembership,
+  userDisplayName,
+  onOpenProfile,
 }: HeaderProps) {
   const navLinkClass = (isActive: boolean) =>
     `text-sm font-medium whitespace-nowrap shrink-0 pb-0.5 transition-colors border-b-2 ${
@@ -26,7 +31,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 bg-[#F8F8F6]/95 backdrop-blur-sm border-b border-[#E5E4DF]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-14 md:h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-14 md:h-16 flex items-center justify-between gap-6">
         <a
           href="#top"
           onClick={(e) => {
@@ -72,7 +77,18 @@ export function Header({
           </button>
         </nav>
 
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          {onOpenProfile && (
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              className="px-3 py-2 text-xs font-medium bg-white border border-[#D9D8D2] hover:border-[#141413] text-[#141413] rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap max-w-[150px] transition-colors"
+              aria-label="Open student profile"
+            >
+              <User className="w-3.5 h-3.5 text-[#2B4C3B] shrink-0" />
+              <span className="truncate">{userDisplayName || 'Profile'}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenMembership}

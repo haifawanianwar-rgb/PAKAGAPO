@@ -1,0 +1,208 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'email',
+        'displayName',
+        'faculty',
+        'defaultGuideline',
+        'defaultStyle',
+        'tier',
+        'billingCycle',
+        'showHijabSuggestions',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'email',
+        'displayName',
+        'faculty',
+        'defaultGuideline',
+        'defaultStyle',
+        'tier',
+        'billingCycle',
+        'showHijabSuggestions',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && isValidId(data.uid)
+      && data.email is string
+      && data.email.size() >= 3
+      && data.email.size() <= 254
+      && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 80
+      && data.faculty is string
+      && data.faculty.size() <= 100
+      && data.defaultGuideline is string
+      && data.defaultGuideline.size() <= 32
+      && data.defaultGuideline in ['campus-casual', 'lab-workshop', 'formal-viva', 'smart-modest']
+      && data.defaultStyle is string
+      && data.defaultStyle.size() <= 32
+      && data.defaultStyle in ['all', 'minimalist', 'soft-pastel', 'street-smart', 'preppy-knit']
+      && data.tier is string
+      && data.tier.size() <= 16
+      && data.tier in ['free', 'premium']
+      && data.billingCycle is string
+      && data.billingCycle.size() <= 16
+      && data.billingCycle in ['monthly', 'annual']
+      && data.showHijabSuggestions is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedLook(data, userId, lookId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'savedAt',
+        'dayTag',
+        'note',
+        'weatherId',
+        'guidelineId',
+        'outfitId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'savedAt',
+        'dayTag',
+        'note',
+        'weatherId',
+        'guidelineId',
+        'outfitId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.id is string
+      && data.id == lookId
+      && isValidId(data.id)
+      && data.ownerId is string
+      && data.ownerId == userId
+      && data.ownerId == request.auth.uid
+      && isValidId(data.ownerId)
+      && data.savedAt is string
+      && data.savedAt.size() >= 1
+      && data.savedAt.size() <= 64
+      && data.dayTag is string
+      && data.dayTag.size() <= 60
+      && data.note is string
+      && data.note.size() <= 300
+      && data.weatherId is string
+      && data.weatherId.size() <= 32
+      && data.weatherId in ['sunny-humid', 'rainy-monsoon', 'ac-lecture', 'breezy-overcast']
+      && data.guidelineId is string
+      && data.guidelineId.size() <= 32
+      && data.guidelineId in ['campus-casual', 'lab-workshop', 'formal-viva', 'smart-modest']
+      && data.outfitId is string
+      && data.outfitId.size() <= 64
+      && isValidId(data.outfitId)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'faculty',
+            'defaultGuideline',
+            'defaultStyle',
+            'tier',
+            'billingCycle',
+            'showHijabSuggestions',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'tier',
+            'billingCycle',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'faculty',
+            'defaultGuideline',
+            'defaultStyle',
+            'showHijabSuggestions',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /lookbook/{lookId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(lookId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(lookId)
+          && isValidSavedLook(incoming(), userId, lookId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(lookId)
+          && isValidSavedLook(incoming(), userId, lookId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().outfitId == existing().outfitId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['dayTag', 'note', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['dayTag', 'note', 'weatherId', 'guidelineId', 'updatedAt'])
+          )
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(lookId);
+      }
+    }
+  }
+}

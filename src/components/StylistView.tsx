@@ -24,6 +24,7 @@ interface StylistViewProps {
   criteria: StylistCriteria;
   suggestions: OutfitSuggestion[];
   savedIds: Set<string>;
+  showHijabSuggestions?: boolean;
   onUpdateCriteria: (patch: Partial<StylistCriteria>) => void;
   onToggleSave: (outfit: OutfitSuggestion) => void;
   onQuickBuyPartner: (item: PricedOutfitItem) => void;
@@ -51,6 +52,7 @@ export function StylistView({
   criteria,
   suggestions,
   savedIds,
+  showHijabSuggestions = true,
   onUpdateCriteria,
   onToggleSave,
   onQuickBuyPartner,
@@ -477,6 +479,7 @@ export function StylistView({
               index={index}
               isPremium={isPremium}
               isSaved={savedIds.has(outfit.id)}
+              showHijabSuggestions={showHijabSuggestions}
               onToggleSave={onToggleSave}
               onQuickBuyPartner={onQuickBuyPartner}
             />

@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile and campus styling preferences stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Authentication user UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Authenticated student email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Student display name shown in the campus header and profile."
+        },
+        "faculty": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Student faculty or campus programme (e.g., FSKTM, Engineering, FEP)."
+        },
+        "defaultGuideline": {
+          "type": "string",
+          "enum": ["campus-casual", "lab-workshop", "formal-viva", "smart-modest"],
+          "maxLength": 32,
+          "description": "Preferred default university dress-code guideline."
+        },
+        "defaultStyle": {
+          "type": "string",
+          "enum": ["all", "minimalist", "soft-pastel", "street-smart", "preppy-knit"],
+          "maxLength": 32,
+          "description": "Preferred daily outfit style aesthetic."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["free", "premium"],
+          "maxLength": 16,
+          "description": "Active student subscription tier."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "annual"],
+          "maxLength": 16,
+          "description": "Preferred Premium billing cycle."
+        },
+        "showHijabSuggestions": {
+          "type": "boolean",
+          "description": "Whether the student prefers highlighting hijab pairing tips."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "faculty",
+        "defaultGuideline",
+        "defaultStyle",
+        "tier",
+        "billingCycle",
+        "showHijabSuggestions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedLookDoc": {
+      "title": "SavedLookDoc",
+      "description": "A saved outfit reference in the student's personal lookbook.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Document ID matching the outfit template identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the student who saved the look."
+        },
+        "savedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "ISO timestamp string recording when the look was saved."
+        },
+        "dayTag": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Campus schedule label such as Monday Lecture or Lab Day."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional reminder note attached to the saved look."
+        },
+        "weatherId": {
+          "type": "string",
+          "enum": ["sunny-humid", "rainy-monsoon", "ac-lecture", "breezy-overcast"],
+          "maxLength": 32,
+          "description": "Weather context when the look was saved."
+        },
+        "guidelineId": {
+          "type": "string",
+          "enum": ["campus-casual", "lab-workshop", "formal-viva", "smart-modest"],
+          "maxLength": 32,
+          "description": "Dress-code context when the look was saved."
+        },
+        "outfitId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Reference ID of the curated outfit template."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "savedAt",
+        "dayTag",
+        "note",
+        "weatherId",
+        "guidelineId",
+        "outfitId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and styling preferences keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/lookbook/{lookId}": {
+      "schema": { "$ref": "#/entities/SavedLookDoc" },
+      "description": "Private subcollection of saved outfits for the authenticated student."
+    }
+  }
+}

@@ -17,6 +17,7 @@ interface OutfitCardProps {
   index: number;
   isPremium: boolean;
   isSaved: boolean;
+  showHijabSuggestions?: boolean;
   onToggleSave: (outfit: OutfitSuggestion) => void;
   onQuickBuyPartner: (item: PricedOutfitItem) => void;
 }
@@ -26,6 +27,7 @@ export function OutfitCard({
   index,
   isPremium,
   isSaved,
+  showHijabSuggestions = true,
   onToggleSave,
   onQuickBuyPartner,
 }: OutfitCardProps) {
@@ -84,7 +86,7 @@ export function OutfitCard({
               <span className="font-semibold text-[#141413]">Weather fit:</span>{' '}
               {outfit.weatherNote}
             </p>
-            {outfit.hijabSuggestion && (
+            {showHijabSuggestions && outfit.hijabSuggestion && (
               <p className="flex items-start gap-1.5">
                 <span
                   className="w-3 h-3 rounded-sm border border-black/15 shrink-0 mt-0.5"
