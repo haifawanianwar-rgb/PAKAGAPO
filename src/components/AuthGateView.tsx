@@ -26,13 +26,13 @@ interface AuthGateViewProps {
 type AuthMode = 'signup' | 'login';
 
 const FACULTY_PRESETS = [
-  'Faculty of Computer Science & IT (FSKTM)',
-  'Faculty of Engineering (FK)',
-  'Faculty of Science (FS)',
-  'School of Business & Economics (SPE)',
-  'Faculty of Human Ecology (FEM)',
-  'Faculty of Modern Languages & Comm. (FBMK)',
-  'Faculty of Agriculture (FP)',
+  'University / College Student',
+  'Working Professional',
+  'Creative & Design',
+  'Tech & Engineering',
+  'Business & Commerce',
+  'Education & Research',
+  'Everyday Lifestyle',
 ];
 
 function mapFirebaseAuthError(code: string | undefined, message: string): {
@@ -192,14 +192,14 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-baseline gap-3">
             <span className="font-display text-xl font-bold tracking-tight text-[#141413]">
-              PakagapoAtUPM
+              PAKAGAPO
             </span>
             <span className="hidden sm:inline text-xs font-medium text-[#2B4C3B]">
               PAKAGAPO by SEK KITO JANGE PECOH CO.
             </span>
           </div>
           <span className="text-xs font-medium text-[#5C5B57]">
-            {firebaseUser ? 'Step 2 of 2 · Create Student Profile' : 'Step 1 of 2 · Student Sign In'}
+            {firebaseUser ? 'Step 2 of 2 · Create Profile' : 'Step 1 of 2 · Sign In'}
           </span>
         </div>
       </header>
@@ -209,13 +209,13 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
         <section className="lg:col-span-6 space-y-6 order-2 lg:order-1">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#2B4C3B]">
-              UPM Campus Daily Outfit Stylist
+              Daily Outfit Stylist for Everyone
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413] leading-[1.12]">
-              Sign in and create your student profile to unlock today&apos;s campus looks.
+              Sign in and create your profile to unlock today&apos;s curated looks.
             </h1>
             <p className="text-[15px] text-[#5C5B57] leading-relaxed max-w-xl">
-              First time visiting PakagapoAtUPM? Sign up with your email and password first, then
+              First time visiting PAKAGAPO? Sign up with your email and password first, then
               create your own profile using your email so your dress-code rules, hijab preferences,
               and saved lookbook travel with you.
             </p>
@@ -225,7 +225,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
             <div className="aspect-[16/9] bg-[#ECEBE6] overflow-hidden">
               <img
                 src={HERO_BANNER_IMAGE}
-                alt="Curated student wardrobe rack featuring sage matcha knitwear, blush cardigan, cream linen shirts, and denim"
+                alt="Curated wardrobe rack featuring sage matcha knitwear, blush cardigan, cream linen shirts, and denim"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
@@ -233,7 +233,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
             <div className="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-[#ECEBE6] text-xs text-[#494844]">
               <div className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-[#2B4C3B] shrink-0 mt-0.5" />
-                <span>Campus weather &amp; UPM dress-code matching</span>
+                <span>Weather &amp; everyday dress-code matching</span>
               </div>
               <div className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-[#2B4C3B] shrink-0 mt-0.5" />
@@ -315,7 +315,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                     {authError.needsConsoleEmailEnable && (
                       <p className="text-[11px] text-[#6B2135]">
                         Owner note: Open Firebase Console → Authentication → Sign-in method → Enable
-                        Email/Password so students can register directly with email &amp; password.
+                        Email/Password so users can register directly with email &amp; password.
                       </p>
                     )}
                   </div>
@@ -338,7 +338,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="student@upm.edu.my"
+                        placeholder="you@example.com"
                         className="w-full pl-9 pr-3 py-2.5 text-sm bg-[#FAFAF8] border border-[#D9D8D2] focus:border-[#2B4C3B] focus:bg-white rounded-lg outline-none transition-colors"
                       />
                     </div>
@@ -428,7 +428,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                     </>
                   ) : (
                     <>
-                      First time using PakagapoAtUPM?{' '}
+                      First time using PAKAGAPO?{' '}
                       <button
                         type="button"
                         onClick={() => {
@@ -444,7 +444,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                 </p>
               </div>
             ) : (
-              /* Stage 2: Create Student Profile after signing in */
+              /* Stage 2: Create Profile after signing in */
               <div className="space-y-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -456,8 +456,8 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                       Create your own profile
                     </h2>
                     <p className="text-xs text-[#5C5B57] mt-1">
-                      Complete your student profile linked to your email so we can personalize your
-                      daily campus looks.
+                      Complete your profile linked to your email so we can personalize your
+                      daily outfit suggestions.
                     </p>
                   </div>
                   <button
@@ -495,7 +495,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                       htmlFor="profile-name"
                       className="block text-xs font-semibold text-[#141413]"
                     >
-                      Your Name / Campus Nickname
+                      Your Name / Nickname
                     </label>
                     <input
                       id="profile-name"
@@ -514,7 +514,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                       htmlFor="profile-faculty"
                       className="block text-xs font-semibold text-[#141413]"
                     >
-                      Faculty / Programme
+                      Role / Lifestyle
                     </label>
                     <select
                       id="profile-faculty"
@@ -527,7 +527,7 @@ export function AuthGateView({ firebaseUser, onProfileCreated }: AuthGateViewPro
                           {item}
                         </option>
                       ))}
-                      <option value="Other UPM Faculty">Other UPM Faculty</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
 

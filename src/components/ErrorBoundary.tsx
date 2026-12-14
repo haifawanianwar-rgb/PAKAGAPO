@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div className="min-h-screen bg-[#F8F8F6] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-white border border-[#E5E4DF] rounded-xl p-6 space-y-4">
-            <p className="text-xs font-medium text-[#2B4C3B]">PakagapoAtUPM</p>
+            <p className="text-xs font-medium text-[#2B4C3B]">PAKAGAPO</p>
             <h1 className="font-display text-xl font-semibold text-[#141413]">
               Something interrupted your session
             </h1>

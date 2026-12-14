@@ -264,8 +264,8 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#F8F8F6] flex items-center justify-center p-6">
         <div className="text-center space-y-2">
-          <p className="font-display text-xl font-bold text-[#141413]">PakagapoAtUPM</p>
-          <p className="text-xs text-[#5C5B57]">Loading your student studio...</p>
+          <p className="font-display text-xl font-bold text-[#141413]">PAKAGAPO</p>
+          <p className="text-xs text-[#5C5B57]">Loading your daily style studio...</p>
         </div>
       </div>
     );

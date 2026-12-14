@@ -96,13 +96,13 @@ export function ProfileModal({
           <div>
             <p className="text-xs font-medium text-[#2B4C3B] inline-flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
-              Student Profile
+              Your Profile
             </p>
             <h2
               id="profile-modal-title"
               className="font-display text-xl font-semibold text-[#141413] mt-0.5"
             >
-              Manage your campus profile
+              Manage your profile
             </h2>
           </div>
           <button
@@ -155,7 +155,7 @@ export function ProfileModal({
               htmlFor="edit-faculty"
               className="block text-xs font-semibold text-[#141413]"
             >
-              Faculty / Programme
+              Role / Lifestyle
             </label>
             <input
               id="edit-faculty"
